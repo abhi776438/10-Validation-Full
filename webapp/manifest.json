@@ -1,0 +1,59 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "com.sap.val",
+    "type": "application",
+    "title": "Form Validation",
+    "applicationVersion": {
+      "version": "1.0.0"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.sap.val.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "com.sap.val.view",
+        "controlId": "idAppControl",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "main",
+          "pattern": "",
+          "target": "mainTarget"
+        }
+      ],
+      "targets": {
+        "mainTarget": {
+          "viewType": "XML",
+          "viewName": "Main",
+          "viewLevel": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<mvc:View controllerName="com.sap.val.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout.form" xmlns:core="sap.ui.core">
+  <Page title="Registration Form with Validation">
+    <content>
+      <VBox class="sapUiMediumMargin" width="600px">
+        <l:SimpleForm id="regForm" editable="true" layout="ResponsiveGridLayout" columnsL="1">
+          <l:content>
+            <Label text="Full Name" required="true"/>
+            <Input id="inputName" value="{form>/name}" placeholder="Enter full name"
+              valueLiveUpdate="true" liveChange=".onNameChange"
+              valueState="{form>/nameState}" valueStateText="{form>/nameMsg}"/>
+            <Label text="Email" required="true"/>
+            <Input id="inputEmail" value="{form>/email}" placeholder="user@example.com"
+              valueLiveUpdate="true" liveChange=".onEmailChange"
+              valueState="{form>/emailState}" valueStateText="{form>/emailMsg}"/>
+            <Label text="Age" required="true"/>
+            <Input id="inputAge" value="{form>/age}" placeholder="18-120" type="Number"
+              valueLiveUpdate="true" liveChange=".onAgeChange"
+              valueState="{form>/ageState}" valueStateText="{form>/ageMsg}"/>
+            <Label text="Password" required="true"/>
+            <Input id="inputPwd" value="{form>/password}" type="Password" placeholder="Min 8 chars"
+              valueLiveUpdate="true" liveChange=".onPwdChange"
+              valueState="{form>/pwdState}" valueStateText="{form>/pwdMsg}"/>
+            <Label text="Confirm Password" required="true"/>
+            <Input id="inputPwd2" value="{form>/password2}" type="Password" placeholder="Repeat password"
+              valueLiveUpdate="true" liveChange=".onPwd2Change"
+              valueState="{form>/pwd2State}" valueStateText="{form>/pwd2Msg}"/>
+          </l:content>
+        </l:SimpleForm>
+        <HBox class="sapUiMediumMarginTop">
+          <Button text="Register" type="Emphasized" press=".onRegister"/>
+          <Button text="Reset" press=".onResetForm" class="sapUiSmallMarginBegin"/>
+        </HBox>
+        <MessageStrip id="resultStrip" visible="{form>/showResult}" text="{form>/resultText}" type="{form>/resultType}" showCloseButton="true" close=".onCloseStrip" class="sapUiMediumMarginTop"/>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
